@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project (fork) (fork) (fork)</title><meta name="title" content="Untitled Project (fork) (fork) (fork)"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+  
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Video AI Hub</title>
+    <link rel="stylesheet" href="style.css">
+  
+  
+    <div id="app">
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="tabs">
+          <button class="tab active" data-tab="video">📹 Video</button>
+          <button class="tab" data-tab="chat">🤖 AI Chat</button>
+          <button class="tab" data-tab="image">🖼️ Image AI</button>
+        </div>
+      </div>
+
+      <!-- Video Downloader -->
+      <div id="video" class="tab-content active">
+        <div class="input-group">
+          <input type="url" id="videoUrl" placeholder="Paste YouTube/TikTok/Instagram URL" class="url-input">
+          <button onclick="downloadVideo()" class="btn-primary">
+            ⬇️ Download
+          </button>
+        </div>
+        <div id="progress" class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div id="videoList" class="file-list"></div>
+      </div>
+
+      <!-- AI Chat -->
+      <div id="chat" class="tab-content">
+        <div id="chatMessages" class="chat-container"></div>
+        <input type="text" id="chatInput" placeholder="Ask AI anything..." class="chat-input">
+      </div>
+
+      <!-- Image Enhancer -->
+      <div id="image" class="tab-content">
+        <div class="image-upload">
+          <input type="file" id="imageFile" accept="image/*" onchange="loadImage()">
+          <label for="imageFile" class="file-btn">📁 Pick Image</label>
+        </div>
+        <div class="image-controls">
+          <button onclick="enhanceImage('sharpen')" class="btn-small">
+            ✨ Sharpen
+          </button>
+          <button onclick="enhanceImage('denoise')" class="btn-small">
+            🧹 Denoise
+          </button>
+          <button onclick="enhanceImage('upscale')" class="btn-small">
+            📈 Upscale
+          </button>
+        </div>
+        <div class="image-preview">
+          <canvas id="originalCanvas"></canvas>
+          <canvas id="enhancedCanvas"></canvas>
+        </div>
+        <button onclick="saveEnhanced()" class="btn-primary">
+          💾 Save Enhanced
+        </button>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="bottombar">
+        <span id="status">Ready</span>
+        <button onclick="clearAll()" class="btn-clear">🗑️ Clear</button>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  
+
+<script src="./script.js" type="module"></script></body></html>
